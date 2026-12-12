@@ -1,0 +1,6 @@
+{
+  "name": "Bầu Cua Tôm Cá Đông Hồ",
+  "description": "Trò chơi Bầu Cua Tôm Cá 3D phong cách tranh Đông Hồ Việt Nam với chế độ Chơi Với Gia Đình và Chơi Với Bot thông minh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

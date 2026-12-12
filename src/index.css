@@ -1,0 +1,148 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --diep-cream: #F6ECD6;
+    --diep-warm: #EAD8B1;
+    --ink-black: #231914;
+    --vermilion: #B92B27;
+    --turmeric: #D98A1A;
+    --bamboo: #3A6B35;
+  }
+
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
+    overflow: hidden;
+  }
+
+  html.dark body {
+    background-color: #160D08;
+    color: #F6ECD6;
+  }
+
+  html:not(.dark) body {
+    background-color: #F4E6C8;
+    color: #231914;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Đông Hồ Giấy Điệp paper grain texture (Light & Dark adaptive) */
+.giay-diep-surface {
+  background-color: #F6ECD6;
+  color: #231914;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(255, 250, 236, 0.75) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(217, 174, 102, 0.16) 0%, transparent 50%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(90, 62, 34, 0.025) 0px,
+      rgba(90, 62, 34, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+html.dark .giay-diep-surface {
+  background-color: #24160E;
+  color: #F6ECD6;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(78, 48, 28, 0.45) 0%, transparent 50%),
+    radial-gradient(circle at 80% 75%, rgba(185, 43, 39, 0.12) 0%, transparent 55%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 225, 170, 0.02) 0px,
+      rgba(255, 225, 170, 0.02) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+/* Animated running-light border for Family Mode selected cells and active Shaker CTA */
+@property --light-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spin-running-light {
+  0% {
+    --light-angle: 0deg;
+  }
+  100% {
+    --light-angle: 360deg;
+  }
+}
+
+.running-light-border {
+  position: relative;
+}
+
+.running-light-border::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  padding: 3.5px;
+  background: conic-gradient(
+    from var(--light-angle),
+    #FFDF6B 0deg,
+    #FF5A1F 45deg,
+    #FFE89E 90deg,
+    transparent 130deg,
+    transparent 180deg,
+    #FFDF6B 200deg,
+    #FF5A1F 245deg,
+    #FFE89E 290deg,
+    transparent 330deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spin-running-light 1.35s linear infinite;
+  pointer-events: none;
+  z-index: 20;
+}
+
+@keyframes blink-pulse-cta {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 210, 63, 0.65), 0 6px 16px rgba(185, 43, 39, 0.35);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(255, 210, 63, 0), 0 10px 22px rgba(217, 138, 26, 0.55);
+    transform: scale(1.015);
+  }
+}
+
+.cta-flash-ready {
+  animation: blink-pulse-cta 1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .running-light-border::before,
+  .cta-flash-ready {
+    animation: none;
+  }
+}
